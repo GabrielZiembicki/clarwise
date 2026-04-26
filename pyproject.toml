@@ -1,0 +1,60 @@
+[project]
+name = "clarwise"
+version = "0.1.0"
+description = "Python client for the Clarwise datalake API — harmonised Polish electricity market data"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+authors = [{ name = "Gabriel Ziembicki", email = "g.ziembicki@gmail.com" }]
+keywords = ["clarwise", "energy", "electricity", "poland", "datalake", "pandas"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering",
+    "Typing :: Typed",
+]
+dependencies = [
+    "requests>=2.28",
+    "pandas>=2.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "responses>=0.25",
+    "build>=1.2",
+    "twine>=5.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/gziembicki/clarwise"
+Source = "https://github.com/gziembicki/clarwise"
+Issues = "https://github.com/gziembicki/clarwise/issues"
+Changelog = "https://github.com/gziembicki/clarwise/blob/main/CHANGELOG.md"
+
+[tool.poetry]
+packages = [{ include = "clarwise" }]
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^8.0"
+responses = "^0.25"
+build = "^1.2"
+twine = "^5.0"
+
+[build-system]
+requires = ["poetry-core>=2.0"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.pytest.ini_options]
+markers = [
+    "integration: tests that hit the live Clarwise API (skipped unless CLARWISE_RUN_INTEGRATION=1)",
+]
+addopts = "-m 'not integration'"
