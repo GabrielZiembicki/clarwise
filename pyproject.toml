@@ -26,7 +26,13 @@ dependencies = [
     "pandas>=2.0",
 ]
 
-[project.optional-dependencies]
+[project.urls]
+Homepage = "https://github.com/gziembicki/clarwise"
+Source = "https://github.com/gziembicki/clarwise"
+Issues = "https://github.com/gziembicki/clarwise/issues"
+Changelog = "https://github.com/gziembicki/clarwise/blob/main/CHANGELOG.md"
+
+[dependency-groups]
 dev = [
     "pytest>=8.0",
     "responses>=0.25",
@@ -34,20 +40,9 @@ dev = [
     "twine>=5.0",
 ]
 
-[project.urls]
-Homepage = "https://github.com/gziembicki/clarwise"
-Source = "https://github.com/gziembicki/clarwise"
-Issues = "https://github.com/gziembicki/clarwise/issues"
-Changelog = "https://github.com/gziembicki/clarwise/blob/main/CHANGELOG.md"
-
 [tool.poetry]
 packages = [{ include = "clarwise" }]
-
-[tool.poetry.group.dev.dependencies]
-pytest = "^8.0"
-responses = "^0.25"
-build = "^1.2"
-twine = "^5.0"
+include = [{ path = "clarwise/py.typed", format = ["sdist", "wheel"] }]
 
 [build-system]
 requires = ["poetry-core>=2.0"]

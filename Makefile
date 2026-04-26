@@ -13,7 +13,7 @@ help:
 	@echo "  clean             Remove build artifacts and caches"
 
 install:
-	uv sync --all-extras
+	uv sync
 
 test:
 	uv run pytest

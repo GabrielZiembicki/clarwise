@@ -23,7 +23,7 @@ jobs:
       - name: Set up Python ${{ matrix.python-version }}
         run: uv python install ${{ matrix.python-version }}
       - name: Install
-        run: uv sync --all-extras
+        run: uv sync
       - name: Test
         run: uv run pytest
 
